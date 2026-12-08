@@ -2,9 +2,12 @@ package kz.iitu.springlab.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -13,7 +16,28 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SecurityConfiguration {
 
+    /**
+     * Lab 12: the JSON API (/api/**) gets its own chain. Lab 11 (JWT) is not in this repository,
+     * so the API uses HTTP Basic against the same database users. Credentials travel in a header,
+     * no session cookie is created, so CSRF protection is not needed on this chain.
+     */
     @Bean
+    @Order(1)
+    SecurityFilterChain apiChain(HttpSecurity http) throws Exception {
+        http
+            .securityMatcher("/api/**")
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers(HttpMethod.GET, "/api/**").hasAnyRole("USER", "ADMIN")
+                .anyRequest().hasRole("ADMIN"))           // POST, PUT, PATCH, DELETE
+            .httpBasic(Customizer.withDefaults())
+            .csrf(csrf -> csrf.disable())
+            .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+        return http.build();
+    }
+
+    /** Lab 10: the browser chain (login form, sessions, CSRF) is unchanged. */
+    @Bean
+    @Order(2)
     SecurityFilterChain filterChain(HttpSecurity http,
                                     CustomAccessDeniedHandler accessDeniedHandler) throws Exception {
         http

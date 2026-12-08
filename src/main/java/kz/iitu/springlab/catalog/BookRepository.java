@@ -42,6 +42,13 @@ public class BookRepository {
                 new Book(id, book.title(), book.author(), book.year())));
     }
 
+    /** Lab 12: how many books in the catalogue name this author (case-insensitive). */
+    public long countByAuthor(String author) {
+        return storage.values().stream()
+                .filter(book -> book.author().equalsIgnoreCase(author))
+                .count();
+    }
+
     public boolean deleteById(long id) {
         return storage.remove(id) != null;
     }

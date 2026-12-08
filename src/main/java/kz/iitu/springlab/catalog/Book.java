@@ -1,3 +1,10 @@
 package kz.iitu.springlab.catalog;
 
-public record Book(Long id, String title, String author, int year) { }
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+
+public record Book(Long id,
+                   @NotBlank String title,
+                   @NotBlank String author,
+                   @Min(1450) @Max(2100) int year) { }
