@@ -1,7 +1,8 @@
 package kz.iitu.springlab.catalog;
 
-import org.springframework.stereotype.Service;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -31,17 +32,20 @@ public class BookService {
         return repository.findById(id);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     public Book create(Book book) {
         validate(book);
         return repository.save(new Book(null, book.title(), book.author(), book.year()));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     public Optional<Book> replace(long id, Book book) {
         validate(book);
         return repository.replace(id, book);
     }
 
     /** Individual variant #3: only properties present in PATCH body are changed. */
+    @PreAuthorize("hasRole('ADMIN')")
     public Optional<Book> patch(long id, Map<String, Object> fields) {
         if (fields == null || fields.isEmpty()) {
             throw badRequest("PATCH body must contain at least one field");
@@ -62,6 +66,7 @@ public class BookService {
         });
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     public boolean delete(long id) {
         return repository.deleteById(id);
     }

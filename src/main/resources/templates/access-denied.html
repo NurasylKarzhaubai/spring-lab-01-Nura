@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>403 — Access denied</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body style="font-family: sans-serif; max-width: 760px; margin: 60px auto; padding: 0 20px;">
+<p style="letter-spacing: .2em; color: #b5763a; font-weight: 700;">IITU LIBRARY · ERROR 403</p>
+<h1 style="font-size: 56px; margin: 8px 0;">Access denied</h1>
+<p style="font-size: 18px;">
+    Sorry, <b sec:authentication="name">user</b>, your account
+    (<code sec:authentication="authorities">[ROLE_USER]</code>)
+    is not allowed to open this page.
+</p>
+<table cellpadding="8" style="border-collapse: collapse; margin: 24px 0; background: #fff; border: 1px solid #ddd;">
+    <tr><th align="left">Request</th><td><code th:text="${path}">GET /admin</code></td></tr>
+    <tr><th align="left">Reason</th><td><code th:text="${reason}">AuthorizationDeniedException: Access Denied</code></td></tr>
+    <tr><th align="left">Decided by</th><td>ExceptionTranslationFilter → CustomAccessDeniedHandler</td></tr>
+</table>
+<p>
+    <a th:href="@{/books}">← Back to the catalogue</a> ·
+    <a th:href="@{/}">Home</a>
+</p>
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Log in as another user</button>
+</form>
+<footer style="margin-top: 48px; color: #888;">Karzhaubai Nurasyl · IT1-2411 IS · Laboratory Work No. 10 · Variant 3</footer>
+</body>
+</html>

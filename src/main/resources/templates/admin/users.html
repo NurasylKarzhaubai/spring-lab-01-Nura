@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Administration</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body style="font-family: sans-serif; max-width: 900px; margin: 40px auto;">
+<h1>Administration — users</h1>
+<p>Logged in as <b sec:authentication="name">anonymous</b>
+    with <code sec:authentication="principal.authorities">[ROLE_USER]</code></p>
+
+<table border="1" cellpadding="8" style="border-collapse: collapse; width: 100%;">
+    <tr><th>ID</th><th>Username</th><th>Roles</th><th>Enabled</th><th>Password hash (BCrypt)</th></tr>
+    <tr th:each="u : ${users}">
+        <td th:text="${u.id}">1</td>
+        <td th:text="${u.username}">user</td>
+        <td th:text="${u.roles}">[USER]</td>
+        <td th:text="${u.enabled}">true</td>
+        <td><code th:text="${u.passwordHash}">$2a$10$...</code></td>
+    </tr>
+</table>
+
+<p><a th:href="@{/books}">← Back to the catalogue</a></p>
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Log out</button>
+</form>
+</body>
+</html>

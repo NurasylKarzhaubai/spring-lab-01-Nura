@@ -1,6 +1,13 @@
 spring:
   application:
     name: "spring-lab-01"
+  datasource:
+    url: jdbc:h2:file:./lab10-data/springlab;AUTO_SERVER=TRUE
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: validate
 
 server:
   port: 8080

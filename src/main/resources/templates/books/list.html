@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +11,7 @@
     <div class="container nav"><a class="brand" href="/">IITU<span class="brand-dot">.</span> Library</a>
       <div class="nav-links"><a class="active" href="/books">Catalogue</a><a href="/api/books">REST API ↗</a></div>
     </div>
-  </header>
+    <div class="container" style="display:flex;gap:16px;align-items:center;justify-content:flex-end;padding:8px 0;font-size:14px;"><span>Signed in as <b sec:authentication="name">user</b> <code sec:authentication="principal.authorities">[ROLE_USER]</code></span><a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}">Administration</a><form th:action="@{/logout}" method="post" style="margin:0"><button type="submit">Log out</button></form></div></header>
   <main class="container">
     <section class="hero">
       <div class="eyebrow">RWPSF 3305 <span class="bullet">●</span> SPRING MVC <span class="bullet">●</span> LAB 05</div>
@@ -39,9 +39,9 @@
       <div class="empty" th:if="${#lists.isEmpty(books)}">No books matched. Try another author.</div>
     </div>
     <div class="grid-lower">
-      <section class="create-card"><span class="kicker">02 / NEW ENTRY</span><h2>Add to catalogue</h2>
+      <section class="create-card" sec:authorize="hasRole('ADMIN')"><span class="kicker">02 / NEW ENTRY</span><h2>Add to catalogue</h2>
         <p>Use the browser form to test POST → Redirect → GET. Refreshing the page won't add a duplicate.</p>
-        <form method="post" action="/books"><label for="title">Book title</label><input id="title" name="title" required placeholder="A good title">
+        <form method="post" th:action="@{/books}"><label for="title">Book title</label><input id="title" name="title" required placeholder="A good title">
           <label for="new-author">Author</label><input id="new-author" name="author" required placeholder="Author name">
           <label for="year">Publication year</label><input id="year" name="year" required type="number" min="1450" max="2100" placeholder="2026">
           <button class="primary" type="submit">Add book <span>↗</span></button></form>

@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Local H2 lab 06 database (never commit)
+lab06-data/
+lab10-data/
