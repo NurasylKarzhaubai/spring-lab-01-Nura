@@ -28,6 +28,12 @@ public class Author {
         this.country = country;
     }
 
+    /** Lab 13: the update write path. */
+    void change(String name, String country) {
+        this.name = name;
+        this.country = country;
+    }
+
     public Long getId() { return id; }
     public String getName() { return name; }
     public String getCountry() { return country; }

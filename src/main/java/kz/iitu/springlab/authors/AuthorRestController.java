@@ -18,19 +18,25 @@ public class AuthorRestController {
     }
 
     @GetMapping
-    public List<Author> byCountry(@RequestParam(defaultValue = "KZ") String country) {
-        return service.byCountry(country);
+    public List<AuthorDto> byCountry(@RequestParam(defaultValue = "KZ") String country) {
+        return service.byCountry(country).stream().map(AuthorDto::from).toList();
     }
 
     @GetMapping("/{id}")
-    public Author byId(@PathVariable long id) {
+    public AuthorDto byId(@PathVariable long id) {
         return service.byId(id);
     }
 
     @PostMapping
-    public ResponseEntity<Author> create(@Valid @RequestBody AuthorRequest request) {
+    public ResponseEntity<AuthorDto> create(@Valid @RequestBody AuthorRequest request) {
         Author saved = service.create(request.name(), request.country());
-        return ResponseEntity.created(URI.create("/api/authors/" + saved.getId())).body(saved);
+        return ResponseEntity.created(URI.create("/api/authors/" + saved.getId())).body(AuthorDto.from(saved));
+    }
+
+    /** Lab 13: the update that must evict the cached author. */
+    @PutMapping("/{id}")
+    public AuthorDto update(@PathVariable long id, @Valid @RequestBody AuthorRequest request) {
+        return service.update(id, request.name(), request.country());
     }
 
     @DeleteMapping("/{id}")

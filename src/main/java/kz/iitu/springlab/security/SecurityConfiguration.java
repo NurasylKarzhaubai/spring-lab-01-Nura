@@ -1,5 +1,6 @@
 package kz.iitu.springlab.security;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
@@ -20,15 +21,26 @@ public class SecurityConfiguration {
      * Lab 12: the JSON API (/api/**) gets its own chain. Lab 11 (JWT) is not in this repository,
      * so the API uses HTTP Basic against the same database users. Credentials travel in a header,
      * no session cookie is created, so CSRF protection is not needed on this chain.
+     * Lab 13: the actuator joins this chain (caches/metrics for ADMIN), sign-up is public,
+     * and GET /api/slow is opened only when app.perf.public-slow=true (the perf profile).
      */
     @Bean
     @Order(1)
-    SecurityFilterChain apiChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain apiChain(HttpSecurity http,
+                                 @Value("${app.perf.public-slow:false}") boolean publicSlow) throws Exception {
         http
-            .securityMatcher("/api/**")
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers(HttpMethod.GET, "/api/**").hasAnyRole("USER", "ADMIN")
-                .anyRequest().hasRole("ADMIN"))           // POST, PUT, PATCH, DELETE
+            .securityMatcher("/api/**", "/actuator/**")
+            .authorizeHttpRequests(auth -> {
+                if (publicSlow) {
+                    auth.requestMatchers(HttpMethod.GET, "/api/slow").permitAll();   // perf profile only
+                }
+                auth
+                    .requestMatchers("/actuator/health").permitAll()
+                    .requestMatchers("/actuator/**").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.POST, "/api/signup").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/api/**").hasAnyRole("USER", "ADMIN")
+                    .anyRequest().hasRole("ADMIN");          // POST, PUT, PATCH, DELETE
+            })
             .httpBasic(Customizer.withDefaults())
             .csrf(csrf -> csrf.disable())
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS));

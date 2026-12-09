@@ -8,6 +8,21 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+  # Lab 13, task 1 (variant 3): AuthorService.byId cached in Caffeine
+  cache:
+    cache-names: authors
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=10m,recordStats
+  # Lab 13, tasks 2-3: named, sized executor and scheduler
+  task:
+    execution:
+      thread-name-prefix: async-
+      pool:
+        core-size: 4
+        max-size: 8
+        queue-capacity: 50
+    scheduling:
+      thread-name-prefix: sched-
 
 server:
   port: 8080
@@ -24,17 +39,23 @@ app:
   security:
     token-ttl: 30m
     min-password-length: 12
+  # Lab 13, task 3 (variant 3): nightly overdue marking at 02:00 Almaty time
+  jobs:
+    overdue-marking:
+      cron: "0 0 2 * * *"
+      zone: "Asia/Almaty"
 
 logging:
   level:
     web: "INFO"
     kz.iitu: INFO
+    org.hibernate.SQL: debug   # lab 13: proves the cache (select once, then none)
 
 management:
   endpoints:
     web:
       exposure:
-        include: health,env,configprops,conditions
+        include: health,caches,metrics,env,configprops,conditions
   endpoint:
     env:
       show-values: ALWAYS

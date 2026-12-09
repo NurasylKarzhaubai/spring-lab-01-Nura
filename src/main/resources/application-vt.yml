@@ -1,0 +1,5 @@
+# Lab 13, task 4: run together with perf ("perf,vt") - the same settings plus virtual threads.
+spring:
+  threads:
+    virtual:
+      enabled: true

@@ -11,7 +11,7 @@
     <div class="container nav"><a class="brand" href="/">IITU<span class="brand-dot">.</span> Library</a>
       <div class="nav-links"><a class="active" href="/books">Catalogue</a><a href="/api/books">REST API ↗</a></div>
     </div>
-    <div class="container" style="display:flex;gap:16px;align-items:center;justify-content:flex-end;padding:8px 0;font-size:14px;"><span>Signed in as <b sec:authentication="name">user</b> <code sec:authentication="principal.authorities">[ROLE_USER]</code></span><a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}">Administration</a><form th:action="@{/logout}" method="post" style="margin:0"><button type="submit">Log out</button></form></div></header>
+    <div class="container" style="display:flex;gap:16px;align-items:center;justify-content:flex-end;padding:8px 0;font-size:14px;"><span>Signed in as <b sec:authentication="name">user</b> <code sec:authentication="principal.authorities">[ROLE_USER]</code></span><a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}">Administration</a><form th:action="@{/logout}" method="post" style="margin:0"><button type="submit">Log out</button></form></div></header>curl.exe http://localhost:8080/api/slow
   <main class="container">
     <section class="hero">
       <div class="eyebrow">RWPSF 3305 <span class="bullet">●</span> SPRING MVC <span class="bullet">●</span> LAB 05</div>

@@ -29,6 +29,13 @@ public class AppUser {
 
     protected AppUser() { }
 
+    /** Lab 13: used by the sign-up endpoint. */
+    public AppUser(String username, String passwordHash, Set<String> roles) {
+        this.username = username;
+        this.passwordHash = passwordHash;
+        this.roles = new HashSet<>(roles);
+    }
+
     public Long getId() { return id; }
     public String getUsername() { return username; }
     public String getPasswordHash() { return passwordHash; }

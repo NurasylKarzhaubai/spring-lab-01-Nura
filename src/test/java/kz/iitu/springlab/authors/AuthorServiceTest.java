@@ -36,10 +36,10 @@ class AuthorServiceTest {
     void returnsTheAuthorThatTheRepositoryFinds() {
         given(authors.findById(1L)).willReturn(Optional.of(new Author("Joshua Bloch", "US")));
 
-        Author found = service.byId(1L);
+        AuthorDto found = service.byId(1L);     // lab 13: byId now returns the cacheable DTO
 
-        assertThat(found.getName()).isEqualTo("Joshua Bloch");
-        assertThat(found.getCountry()).isEqualTo("US");
+        assertThat(found.name()).isEqualTo("Joshua Bloch");
+        assertThat(found.country()).isEqualTo("US");
     }
 
     // 3. interaction check with an ArgumentCaptor
@@ -79,6 +79,19 @@ class AuthorServiceTest {
         Author saved = service.create("Mukhtar Auezov", null);
 
         assertThat(saved.getCountry()).isEqualTo("KZ");
+    }
+
+    // Lab 13: the new write path
+    @Test
+    void anUpdateChangesTheNameAndUpperCasesTheCountry() {
+        Author bloch = new Author("Joshua Bloch", "US");
+        given(authors.findById(1L)).willReturn(Optional.of(bloch));
+        given(authors.existsByNameIgnoreCase("J. Bloch")).willReturn(false);
+
+        AuthorDto changed = service.update(1L, " J. Bloch ", "us");
+
+        assertThat(changed.name()).isEqualTo("J. Bloch");
+        assertThat(bloch.getCountry()).isEqualTo("US");
     }
 
     @Nested

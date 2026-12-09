@@ -1,0 +1,6 @@
+# Lab 13, demonstration only: the nightly job fires every 20 seconds so it can be seen in the log.
+# The real schedule (02:00 Asia/Almaty) stays in application.yml.
+app:
+  jobs:
+    overdue-marking:
+      cron: "*/20 * * * * *"

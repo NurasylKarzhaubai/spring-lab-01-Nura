@@ -1,0 +1,17 @@
+# Lab 13, task 4 (variant 3): delay 400 ms, Tomcat pool 25, concurrency 200.
+# Little's law ceiling for platform threads: 25 threads / 0.4 s = 62.5 requests per second.
+server:
+  tomcat:
+    threads:
+      max: 25          # variant 3
+      min-spare: 25
+
+app:
+  perf:
+    public-slow: true  # opens GET /api/slow in the API chain; exists only in this profile
+    slow-delay: 400ms  # variant 3
+
+logging:
+  level:
+    org.hibernate.SQL: info
+    kz.iitu: warn
